@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101322">
+  <meta name="description" content="Descarga archivos desde enlaces directos y públicos. Conserva el formato original, sin cuentas ni instalaciones.">
+  <title>Deigo — Descarga desde un enlace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <header class="topbar wrap">
+    <a class="brand" href="#inicio" aria-label="Deigo, inicio">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 14.5 14.5 9.5M8 16l-1.2 1.2a4.1 4.1 0 0 1-5.8-5.8l4-4a4.1 4.1 0 0 1 5.8 0M16 8l1.2-1.2a4.1 4.1 0 0 1 5.8 5.8l-4 4a4.1 4.1 0 0 1-5.8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <span>deigo<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Navegación principal">
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#formatos">Formatos</a>
+      <a class="nav-cta" href="#descargar">Probar ahora <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> SIMPLE · RÁPIDO · SIN INSTALAR</div>
+        <h1>Tus archivos,<br><span class="gradient-text">a un enlace</span> de distancia.</h1>
+        <p class="hero-intro">Pega un enlace directo y público para descargar el archivo original. Audio, video, imágenes, documentos y más.</p>
+        <div class="hero-proof">
+          <span><i class="check">✓</i> Sin registro</span>
+          <span><i class="check">✓</i> Conserva el formato original</span>
+          <span><i class="check">✓</i> Gratis</span>
+        </div>
+      </div>
+
+      <section class="download-card" id="descargar" aria-labelledby="download-title">
+        <div class="card-heading">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M5 17v3h14v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><h2 id="download-title">Descargar archivo</h2><p>Usa la URL directa del archivo</p></div>
+        </div>
+        <form id="url-form" novalidate>
+          <label class="field-label" for="url-input">Enlace del archivo</label>
+          <div class="url-field" id="url-field">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 14.5 14.5 9.5M8 16l-1.2 1.2a4.1 4.1 0 0 1-5.8-5.8l4-4a4.1 4.1 0 0 1 5.8 0M16 8l1.2-1.2a4.1 4.1 0 0 1 5.8 0l-4 4a4.1 4.1 0 0 1-5.8 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <input id="url-input" name="url" type="url" placeholder="https://sitio.com/archivo.mp3" autocomplete="url" inputmode="url" required>
+            <button id="clear-button" class="clear-button" type="button" aria-label="Borrar enlace" hidden>×</button>
+          </div>
+          <p class="field-hint" id="field-hint">Debe ser un enlace público que apunte directamente a un archivo.</p>
+          <button class="download-button" id="inspect-button" type="submit"><span>Analizar enlace</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </form>
+        <div class="result-panel" id="result-panel" aria-live="polite" hidden>
+          <div class="file-summary">
+            <div class="file-icon" id="file-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.6"/><path d="M14 3v5h5M8 13h8m-8 4h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+            <div class="file-meta"><strong id="file-name">archivo</strong><span id="file-detail">Tipo de archivo · tamaño</span></div>
+            <span class="safe-badge"><i></i> Enlace válido</span>
+          </div>
+          <a class="download-button real-download" id="real-download" href="#"><span>Descargar archivo</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M5 17v3h14v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <p class="result-note">La descarga mantiene el formato del archivo de origen.</p>
+        </div>
+        <div class="privacy-note"><span class="lock-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 1 1 8 0v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>El enlace se procesa solo para obtener el archivo.</div>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+      </section>
+      <div class="hero-sparkle sparkle-a" aria-hidden="true">✳</div>
+      <div class="hero-sparkle sparkle-b" aria-hidden="true">✦</div>
+    </section>
+
+    <section class="formats-section wrap" id="formatos">
+      <div class="section-kicker">UN SOLO LUGAR, MUCHOS ARCHIVOS</div>
+      <h2>Compatible con tus formatos favoritos</h2>
+      <p class="section-subtitle">Descarga el archivo tal como está alojado en su fuente.</p>
+      <div class="format-grid">
+        <article class="format-card audio"><div class="format-symbol">♫</div><div><h3>Audio</h3><p>MP3 · WAV · M4A · OGG · FLAC</p></div><span class="format-arrow">↗</span></article>
+        <article class="format-card video"><div class="format-symbol">▶</div><div><h3>Video</h3><p>MP4 · WEBM · MOV · MKV</p></div><span class="format-arrow">↗</span></article>
+        <article class="format-card image"><div class="format-symbol">▧</div><div><h3>Imágenes</h3><p>JPG · PNG · WEBP · GIF · SVG</p></div><span class="format-arrow">↗</span></article>
+        <article class="format-card docs"><div class="format-symbol">▤</div><div><h3>Documentos y más</h3><p>PDF · ZIP · TXT · CSV y otros</p></div><span class="format-arrow">↗</span></article>
+      </div>
+      <div class="format-disclaimer"><span>✦</span><p><strong>Nota:</strong> Deigo descarga el archivo directo en su formato original; no convierte entre formatos ni extrae contenido de plataformas de streaming.</p></div>
+    </section>
+
+    <section class="steps-section" id="como-funciona">
+      <div class="wrap steps-inner">
+        <div class="steps-title"><div class="section-kicker">ASÍ DE FÁCIL</div><h2>En tres pasos<br>lo tienes listo.</h2><p>Sin programas, sin complicaciones. Solo necesitas un enlace directo al archivo.</p></div>
+        <div class="steps-list">
+          <article class="step"><div class="step-number">01</div><div><h3>Copia el enlace directo</h3><p>Usa una URL pública que apunte al archivo, no a una página de video o publicación.</p></div></article>
+          <article class="step"><div class="step-number">02</div><div><h3>Pégalo en Deigo</h3><p>Analizamos el enlace y comprobamos que sea un archivo descargable.</p></div></article>
+          <article class="step"><div class="step-number">03</div><div><h3>Descarga con un clic</h3><p>Guarda el archivo en tu dispositivo conservando su formato original.</p></div></article>
+        </div>
+      </div>
+    </section>
+    <section class="legal-section wrap"><span class="legal-icon">ⓘ</span><p>Descarga únicamente archivos que tengas derecho a guardar. No se admiten enlaces a servicios que requieran iniciar sesión, páginas web o contenido protegido.</p></section>
+  </main>
+  <footer class="footer wrap"><a class="brand footer-brand" href="#inicio"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 14.5 14.5 9.5M8 16l-1.2 1.2a4.1 4.1 0 0 1-5.8-5.8l4-4a4.1 4.1 0 0 1 5.8 0M16 8l1.2-1.2a4.1 4.1 0 0 1 5.8 0l-4 4a4.1 4.1 0 0 1-5.8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>deigo<span class="brand-dot">.</span></span></a><span>Descargas directas, de forma sencilla.</span><span>© <span id="year"></span> Deigo</span></footer>
+</body>
+</html>

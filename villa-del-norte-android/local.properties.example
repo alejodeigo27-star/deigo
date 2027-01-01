@@ -1,0 +1,5 @@
+# Copia estas dos líneas a local.properties en la raíz del proyecto Android.
+# Conserva en local.properties la línea sdk.dir que Android Studio ya haya creado.
+# Valores de ejemplo: reemplázalos por los de tu proyecto Supabase.
+SUPABASE_URL=https://TU-PROJECT-REF.supabase.co
+SUPABASE_PUBLISHABLE_KEY=sb_publishable_REEMPLAZAR
