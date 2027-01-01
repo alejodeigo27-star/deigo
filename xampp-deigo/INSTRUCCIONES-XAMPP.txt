@@ -1,0 +1,41 @@
+DEIGO PARA XAMPP (WINDOWS)
+============================
+
+1. Extrae la carpeta "xampp-deigo" del ZIP.
+2. Copia la carpeta completa a:
+   C:\xampp\htdocs\deigo
+   La ruta debe quedar así:
+   C:\xampp\htdocs\deigo\index.html
+   C:\xampp\htdocs\deigo\api\inspect.php
+   C:\xampp\htdocs\deigo\api\download.php
+3. Abre el Panel de control de XAMPP y pulsa Start junto a Apache.
+   No hace falta iniciar MySQL.
+4. En la computadora, abre:
+   http://localhost/deigo/
+5. Pega un enlace HTTP/HTTPS público que apunte directamente a un archivo,
+   pulsa "Analizar enlace" y luego "Descargar archivo".
+
+USARLO EN TU CELULAR (MISMA RED WI-FI)
+--------------------------------------
+1. Conecta la computadora y el celular a la misma red Wi-Fi.
+2. En Windows, abre CMD y ejecuta: ipconfig
+3. Busca la dirección IPv4 del adaptador Wi-Fi (por ejemplo, 192.168.1.25).
+4. En el celular, abre http://DIRECCION-IP/deigo/
+   Ejemplo: http://192.168.1.25/deigo/
+5. Si Windows pregunta, permite Apache en redes privadas. Si no aparece la
+   página, revisa el Firewall de Windows y permite httpd.exe en red privada.
+
+Si PHP informa que falta cURL:
+- Abre C:\xampp\php\php.ini.
+- Busca ;extension=curl y quita el punto y coma inicial para dejar extension=curl.
+- Guarda el archivo y reinicia Apache desde el Panel de XAMPP.
+
+LÍMITES
+-------
+- Funciona en la red local mientras la computadora y Apache estén encendidos.
+- Para acceso desde fuera de tu Wi-Fi necesitas un alojamiento público con PHP;
+  no abras puertos del router sin comprender los riesgos.
+- Solo descarga enlaces públicos y directos a archivos (por ejemplo, un enlace
+  directo terminado en .mp3). No descarga publicaciones de YouTube, TikTok ni Spotify ni convierte
+  formatos; conserva el formato original.
+- Tamaño máximo: 250 MB. No pegues tokens, claves o enlaces privados.

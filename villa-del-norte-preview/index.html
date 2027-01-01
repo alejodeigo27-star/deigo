@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10100d">
+  <title>Villa del Norte — Operaciones</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Villa del Norte inicio">
+        <span class="brand-emblem">VN</span>
+        <span class="brand-copy"><strong>VILLA DEL NORTE</strong><small>CONTROL DE ENCOMIENDAS</small></span>
+      </a>
+      <button class="profile-button" id="profile-button" aria-label="Perfil de usuario">OP</button>
+    </header>
+
+    <main>
+      <section class="welcome-row">
+        <div><p class="eyebrow">OPERACIONES · TERMINAL</p><h1>Buen día, <span>Operador</span></h1><p class="date-line" id="today-label"></p></div>
+        <div class="live-pill"><span></span> Sistema local</div>
+      </section>
+
+      <section class="stats-grid" aria-label="Resumen">
+        <article class="stat-card"><span class="stat-icon gold">▦</span><div><strong id="stat-total">0</strong><small>Encomiendas hoy</small></div><span class="stat-caption">REGISTROS</span></article>
+        <article class="stat-card"><span class="stat-icon blue">◷</span><div><strong id="stat-warehouse">0</strong><small>En bodega</small></div><span class="stat-caption">PENDIENTES</span></article>
+        <article class="stat-card"><span class="stat-icon green">↗</span><div><strong id="stat-dispatched">0</strong><small>Enviadas</small></div><span class="stat-caption">EN RUTA</span></article>
+      </section>
+
+      <nav class="section-tabs" aria-label="Secciones"><button class="tab-button active" data-tab="register">＋ <span>Registrar</span></button><button class="tab-button" data-tab="shipments">▤ <span>Encomiendas</span><b id="tab-count">0</b></button></nav>
+
+      <section class="tab-panel" id="register-panel">
+        <div class="panel-heading"><div><p class="eyebrow">NUEVO INGRESO</p><h2>Registrar encomienda</h2><p>Completa los datos y adjunta una foto del paquete.</p></div><span class="step-tag">PASO 01 / 02</span></div>
+        <form id="shipment-form">
+          <div class="form-grid">
+            <div class="field guide-field"><label for="guide-number">Número de guía <em>*</em></label><div class="guide-input-wrap"><input id="guide-number" type="text" placeholder="VDN-2026-0001" required><button type="button" class="auto-guide" id="generate-guide" title="Generar guía"><span>↻</span> Generar</button></div><small>Usa la guía física o genera un código único.</small></div>
+            <div class="field"><label for="destination">Destino <em>*</em></label><select id="destination" required><option value="">Selecciona destino</option><option>Bermejo</option><option>Tarija</option><option>Camargo</option><option value="otro">Otro destino…</option></select></div>
+            <div class="field hidden" id="custom-destination-wrap"><label for="custom-destination">Especifica el destino <em>*</em></label><input id="custom-destination" placeholder="Nombre del destino"></div>
+            <div class="field"><label for="sender">Nombre de quien envía <em>*</em></label><input id="sender" autocomplete="name" placeholder="Nombre completo" required></div>
+            <div class="field"><label for="receiver">Nombre de quien recibe <em>*</em></label><input id="receiver" placeholder="Nombre completo" required></div>
+          </div>
+
+          <div class="photo-block">
+            <div class="photo-copy"><span class="photo-icon">▧</span><div><strong>Foto de la encomienda</strong><small>Agrega una imagen para identificar el paquete.</small></div></div>
+            <div class="photo-actions"><button type="button" class="outline-button" id="take-photo"><span>◎</span> Cámara</button><button type="button" class="outline-button" id="choose-photo"><span>▧</span> Galería</button><input id="camera-input" type="file" accept="image/*" capture="environment" hidden><input id="gallery-input" type="file" accept="image/*" hidden></div>
+            <div class="photo-preview hidden" id="photo-preview"><img id="photo-thumb" alt="Vista previa de la encomienda"><div><strong id="photo-file-name">Foto adjunta</strong><small>Toca para ampliar</small></div><button type="button" id="remove-photo" aria-label="Quitar foto">×</button></div>
+          </div>
+
+          <div class="dispatch-box">
+            <div class="dispatch-head"><span class="dispatch-icon">⇧</span><div><strong>Salida de bodega</strong><small>Marca y registra la carga cuando la encomienda salga.</small></div><label class="switch"><input type="checkbox" id="dispatch-toggle"><span></span></label></div>
+            <div class="dispatch-fields hidden" id="dispatch-fields">
+              <div class="dispatch-divider"></div>
+              <div class="form-grid">
+                <div class="field"><label for="fleet-number">Flota / número de camión <em>*</em></label><input id="fleet-number" placeholder="Ej. Flota 12"></div>
+                <div class="field"><label for="driver-name">Nombre del conductor <em>*</em></label><input id="driver-name" placeholder="Nombre completo"></div>
+              </div>
+              <div class="dispatch-time"><span>◷</span><div><small>Fecha y hora de salida</small><strong id="dispatch-timestamp">Se registran al guardar la salida</strong></div><span class="auto-stamp">AUTOMÁTICO</span></div>
+            </div>
+          </div>
+          <div class="form-footer"><span><em>*</em> Campo obligatorio</span><button type="submit" class="primary-button"><span>Guardar encomienda</span><b>→</b></button></div>
+          <p class="form-feedback" id="form-feedback" role="status" hidden></p>
+        </form>
+      </section>
+
+      <section class="tab-panel hidden" id="shipments-panel">
+        <div class="panel-heading list-heading"><div><p class="eyebrow">SEGUIMIENTO</p><h2>Encomiendas</h2><p>Busca por guía, persona o destino.</p></div><button class="small-new-button" id="new-shipment">＋ Registrar</button></div>
+        <div class="filter-row"><label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Buscar número de guía, nombre…"></label><select id="status-filter" aria-label="Filtrar por estado"><option value="all">Todos los estados</option><option value="warehouse">En bodega</option><option value="dispatched">En ruta</option></select></div>
+        <div class="shipment-list" id="shipment-list"></div>
+        <div class="empty-state hidden" id="empty-state"><span>▤</span><strong>No hay encomiendas todavía</strong><small>Los registros que agregues aparecerán aquí.</small><button class="outline-button" id="empty-register">Registrar la primera</button></div>
+      </section>
+    </main>
+    <footer><span class="footer-emblem">VN</span><span>Villa del Norte <small>· Gestión de encomiendas</small></span><span class="footer-version">VISTA PREVIA</span></footer>
+  </div>
+
+  <div class="modal hidden" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-guide"><div class="modal-backdrop" data-close></div><div class="modal-card"><button class="modal-close" data-close aria-label="Cerrar">×</button><div class="modal-photo-wrap hidden" id="modal-photo-wrap"><img id="modal-photo" alt="Foto de la encomienda"><button id="expand-photo" class="expand-photo">↗ Ampliar foto</button></div><div class="modal-content"><div class="modal-topline"><span class="eyebrow">DETALLE DE ENCOMIENDA</span><span id="modal-status" class="status-badge"></span></div><h2 id="modal-guide"></h2><div class="detail-grid"><div><small>DESTINO</small><strong id="modal-destination"></strong></div><div><small>ENVÍA</small><strong id="modal-sender"></strong></div><div><small>RECIBE</small><strong id="modal-receiver"></strong></div><div><small>REGISTRADA</small><strong id="modal-created"></strong></div><div class="hidden" id="modal-fleet-row"><small>FLOTA / CAMIÓN</small><strong id="modal-fleet"></strong></div><div class="hidden" id="modal-driver-row"><small>CONDUCTOR</small><strong id="modal-driver"></strong></div><div class="hidden" id="modal-dispatch-row"><small>SALIDA DE BODEGA</small><strong id="modal-dispatch-time"></strong></div></div><button class="secondary-button" id="modal-dispatch-button">⇧ Marcar salida de bodega</button></div></div></div>
+  <div class="image-viewer hidden" id="image-viewer" role="dialog" aria-modal="true"><button id="close-image" aria-label="Cerrar imagen">×</button><img id="full-image" alt="Foto ampliada"></div>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
